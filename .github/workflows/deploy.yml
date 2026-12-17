@@ -1,0 +1,52 @@
+# Builds the Next.js app on the self-hosted AWS runner and runs it with Docker Compose.
+# Required repository secret: NEXT_PUBLIC_API_URL (public URL of the Money Manager API, baked in at build time).
+name: Deploy Money Manager UI
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-ui
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, aws]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build Next.js
+        env:
+          NEXT_PUBLIC_API_URL: ${{ secrets.NEXT_PUBLIC_API_URL }}
+        run: npm run build
+
+      - name: Verify standalone build artifacts
+        run: |
+          test -f .next/standalone/server.js
+          test -d .next/static
+
+      - name: Build Docker image
+        run: sudo docker compose -f docker-compose.yml build
+
+      - name: Start new container
+        run: sudo docker compose -f docker-compose.yml up -d --force-recreate
+
+      - name: Post-clean Docker (prevent buildup)
+        run: sudo docker image prune -f || true

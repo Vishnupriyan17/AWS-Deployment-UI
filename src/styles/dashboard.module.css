@@ -1,0 +1,244 @@
+/* Hero: the month's money flow. The one bold element on the page. */
+.flow {
+  background: var(--ink);
+  color: #e6efeb;
+  border-radius: 22px;
+  padding: 28px 32px;
+}
+
+.flowTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.flowLeftLabel {
+  color: #9fb8b0;
+  font-size: 14px;
+}
+
+.flowLeft {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(36px, 6vw, 56px);
+  font-weight: 700;
+  line-height: 1.05;
+  color: #fff;
+  margin-top: 4px;
+}
+
+.flowLeft.negative {
+  color: #ff9aa6;
+}
+
+.flowBar {
+  display: flex;
+  height: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--ink-soft);
+  margin: 24px 0 16px;
+}
+
+.flowSpent {
+  background: var(--expense-color);
+}
+
+.flowKept {
+  background: var(--marigold);
+}
+
+.flowLegend {
+  display: flex;
+  gap: 8px 32px;
+  flex-wrap: wrap;
+}
+
+.flowItem {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: #9fb8b0;
+  font-size: 14px;
+}
+
+.flowItem strong {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: 20px;
+  color: #fff;
+  font-weight: 600;
+}
+
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  align-self: center;
+}
+
+.flowBalance {
+  text-align: right;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px 22px;
+  height: 100%;
+}
+
+.panelHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.panelTitle {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.panelLink {
+  color: var(--transfer-color);
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.txRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.txRow:last-child {
+  border-bottom: none;
+}
+
+.txDot {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 15px;
+}
+
+.txMain {
+  flex: 1;
+  min-width: 0;
+}
+
+.txTitle {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.txMeta {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.accountCard {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.accountIcon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: 20px;
+}
+
+.accountBalance {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: 26px;
+  font-weight: 700;
+  margin-top: 14px;
+}
+
+.netWorth {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: 34px;
+  font-weight: 700;
+}
+
+/* Sign-in: split screen, evergreen on the left. */
+.authPage {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.authSide {
+  background: var(--ink);
+  color: #e6efeb;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.authHeadline {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 4vw, 52px);
+  font-weight: 700;
+  line-height: 1.05;
+  color: #fff;
+  margin: 0;
+  max-width: 12ch;
+}
+
+.authSub {
+  color: #9fb8b0;
+  max-width: 36ch;
+  margin-top: 16px;
+}
+
+.authMain {
+  display: grid;
+  place-items: center;
+  padding: 32px 24px;
+}
+
+.authForm {
+  width: 100%;
+  max-width: 380px;
+}
+
+@media (max-width: 860px) {
+  .authPage {
+    grid-template-columns: 1fr;
+  }
+  .authSide {
+    padding: 28px 24px;
+    gap: 24px;
+  }
+  .flow {
+    padding: 22px 20px;
+  }
+  .flowBalance {
+    text-align: left;
+  }
+}

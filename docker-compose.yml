@@ -1,0 +1,8 @@
+services:
+  moneymanagerui:
+    build: .
+    image: moneymanagerui:latest
+    container_name: moneymanagerui
+    restart: unless-stopped
+    ports:
+      - 3090:3090
